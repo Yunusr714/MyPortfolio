@@ -1,0 +1,133 @@
+:root {
+  --ink: #1f1a17;
+  --ink-soft: #3a312b;
+  --paper: #fbf7ef;
+  --accent: #e15b64;
+  --hand-font-1: "Caveat", "Gloria Hallelujah", system-ui, -apple-system, sans-serif;
+}
+
+.nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(251,247,239,0.96), rgba(251,247,239,0.86));
+  backdrop-filter: blur(4px);
+  border-bottom: 2px dashed rgba(31,26,23,0.3);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.handwritten {
+  font-family: var(--hand-font-1);
+  letter-spacing: 0.2px;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.9rem;
+  font-weight: 700;
+  text-shadow: 0.6px 0.6px 0 rgba(0,0,0,0.18);
+}
+
+.brand-mark {
+  color: var(--accent);
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.08);
+  width: 50px;
+  background-color: rgb(35, 17, 2);
+  border-radius: 30px;
+  box-shadow: 3px 3px 0px rgba(0,0,0,0.4);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 1.15rem;
+  border-radius: 8px;
+  transition: transform 120ms ease, background-color 120ms ease;
+  position: relative;
+}
+
+.nav-link ion-icon {
+  font-size: 1.15rem;
+}
+
+.nav-link:hover {
+  transform: translateY(-1px) rotate(-0.5deg);
+  background: rgba(0,0,0,0.05);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.1rem;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 6px,
+    transparent 6px 10px
+  );
+  opacity: 0;
+  transform: rotate(-1.5deg);
+  transition: opacity 160ms ease;
+}
+
+.nav-link:hover::after {
+  opacity: 0.5;
+}
+
+.nav-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.25rem;
+  padding-left: 0.6rem;
+  border-left: 2px dashed rgba(31,26,23,0.25);
+}
+
+.nav-social a {
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.nav-social a:hover {
+  background: rgba(0,0,0,0.06);
+  transform: translateY(-1px) rotate(-2deg);
+}
+
+@media (max-width: 720px) {
+  .nav-inner {
+    padding: 0.7rem 0.9rem;
+  }
+  .nav-links span {
+    display: none;
+  }
+}

@@ -1,0 +1,258 @@
+:root {
+  --ink: #1f1a17;
+  --ink-soft: #3a312b;
+  --paper: #fbf7ef;
+  --accent: #e15b64;
+  --accent-2: #2ddbd5;
+  --hand-font-1: "Caveat", "Gloria Hallelujah", system-ui, -apple-system, sans-serif;
+}
+
+.handwritten {
+  font-family: var(--hand-font-1);
+}
+
+/* Your provided rule, extended with layout */
+.hero-container{
+  background-size: cover;
+  background-position: center;
+  padding: 4rem 2rem;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh; /* in case Tailwind isn't present */
+  isolation: isolate;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1200px 600px at 20% 20%, rgba(255,255,255,0.5), transparent 60%),
+    radial-gradient(900px 500px at 85% 40%, rgba(255,255,255,0.35), transparent 60%),
+    rgba(255,255,255,0.05);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-inner {
+  width: min(1100px, 100%);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-left {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+}
+
+.hero-greeting {
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+
+.hero-greeting ion-icon {
+  transform: rotate(-12deg);
+}
+
+.hero-title {
+  margin: 0.2rem 0 0.1rem;
+  font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 0.95;
+  letter-spacing: 0.5px;
+  text-shadow:
+    1px 1px 0 rgba(0,0,0,0.08),
+    -1px 0 0 rgba(0,0,0,0.04);
+  transform: rotate(-0.6deg);
+}
+
+.hero-subtitle {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1.2rem, 2.6vw, 2rem);
+  transform: rotate(0.4deg);
+  position: relative;
+  display: inline-block;
+  padding: 0.1rem 0.25rem;
+}
+
+.hero-subtitle::after {
+  /* hand-drawn underline */
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  right: 0.1rem;
+  bottom: -0.15rem;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent) 0 60%, var(--accent-2) 60% 100%);
+  border-radius: 10px;
+  opacity: 0.8;
+  transform: rotate(-1.5deg);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: rgba(255,255,255,0.5);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px) rotate(-0.6deg);
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+
+.btn-primary {
+  background: #ffe082;
+}
+
+.btn-ghost {
+  background: #ffffffa6;
+}
+
+.hero-social {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.social-btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: rgba(255,255,255,0.6);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 2px 2px 0 0 var(--ink);
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.social-btn:hover {
+  transform: translate(-1px, -1px) rotate(-1deg);
+  box-shadow: 4px 4px 0 0 var(--ink);
+  background: #fff;
+}
+
+.hero-right {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  padding: 20px;
+  display: block;
+  border-radius: 20px;
+}
+
+
+
+/* Keep image below gradient */
+.hero-right img {
+  position: relative;
+  z-index: 0;
+
+filter: drop-shadow(20px 5px 0px rgb(35, 20, 0,0.5));
+}
+
+.sketch-card {
+  position: relative;
+  width: min(480px, 90%);
+  background: #fffdf6;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow:
+    2px 2px 0 0 var(--ink),
+    0 16px 40px rgba(0,0,0,0.08);
+  padding: 1.2rem 1.1rem 1.3rem;
+  transform: rotate(1.2deg);
+}
+
+.sketch-corners::before,
+.sketch-corners::after {
+  content: "";
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  top: -18px;
+  right: -18px;
+  background: #ffe082;
+  transform: rotate(-8deg);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+.sketch-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.sketch-list {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+}
+
+.sketch-list li {
+  list-style: "✎  ";
+  margin: 0.25rem 0;
+}
+
+.sticker {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  background: #c3f0ca;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.25rem 0.45rem;
+  font-weight: 800;
+  transform: rotate(-10deg);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+@media (max-width: 980px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+  .sketch-card {
+    transform: rotate(-0.5deg);
+  }
+}
